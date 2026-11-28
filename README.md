@@ -34,16 +34,15 @@ textures, animations and third-party assets (e.g. AQUAS) are not included.
 
 ## 演示视频：01 装备下放
 
-<div align="center">
-<video
-  src="https://raw.githubusercontent.com/APEX-Start/3D-Roam-Riserless-Light-Well-Intervention-System/main/media/01-equipment-deployment.mp4"
-  poster="https://raw.githubusercontent.com/APEX-Start/3D-Roam-Riserless-Light-Well-Intervention-System/main/media/01-equipment-deployment-poster.jpg"
-  controls playsinline width="100%">
-</video>
-</div>
+<p align="center">
+  <a href="https://cdn.jsdelivr.net/gh/APEX-Start/3D-Roam-Riserless-Light-Well-Intervention-System@main/media/01-equipment-deployment.mp4">
+    <img src="media/preview-deployment.gif" alt="无立管轻型井干预装备 01 装备下放 · 演示预览" width="720">
+  </a>
+</p>
 
 <p align="center">
-  <sub>56 s · 1280×720 · 3D 仿真 ｜ 若上方未自动播放，<a href="https://raw.githubusercontent.com/APEX-Start/3D-Roam-Riserless-Light-Well-Intervention-System/main/media/01-equipment-deployment.mp4">点此下载 MP4（12 MB）</a></sub>
+  <sub>上图为 8 秒循环预览 ｜ <b>点击画面播放完整 56 秒视频</b>（1280×720，MP4，12 MB）</sub><br>
+  <sub>备用直链：<a href="https://raw.githubusercontent.com/APEX-Start/3D-Roam-Riserless-Light-Well-Intervention-System/main/media/01-equipment-deployment.mp4">GitHub Raw</a> ｜ 高清原片（1080p60）可联系作者</sub>
 </p>
 
 **镜头顺序**：船舶就位 → 甲板装备 → 船尾吊放入水 → 水下接近井口 → 装备串下放
@@ -175,6 +174,7 @@ flowchart LR
 .
 ├── media/                          # 演示视频与关键帧
 │   ├── 01-equipment-deployment.mp4 # 《01 装备下放》56 s
+│   ├── preview-deployment.gif      # 8 s 循环预览（README 中自动播放）
 │   └── still-*.jpg                 # 关键帧（README 图集）
 ├── src/                            # 漫游系统源码（7 个 C# 脚本）
 │   ├── QuanJingCamera.cs           # 第一人称漫游相机核心
