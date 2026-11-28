@@ -36,7 +36,7 @@ textures, animations and third-party assets (e.g. AQUAS) are not included.
 
 <p align="center">
   <a href="https://cdn.jsdelivr.net/gh/APEX-Start/3D-Roam-Riserless-Light-Well-Intervention-System@main/media/01-equipment-deployment.mp4">
-    <img src="media/preview-deployment.gif" alt="无立管轻型井干预装备 01 装备下放 · 演示预览" width="720">
+    <img src="media/preview-deployment.gif" alt="无立管轻型井干预装备 01 装备下放 · 演示预览" width="640">
   </a>
 </p>
 
