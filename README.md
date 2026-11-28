@@ -75,7 +75,7 @@ textures, animations and third-party assets (e.g. AQUAS) are not included.
 flowchart LR
     subgraph N["常规作业链"]
         direction LR
-        A["01 装备下放"] --> B["02 PCH-ULP 连接"] --> C["03 管线连接"]
+        A["01 装备下放"] --> B["02 PCH-ULP<br/>连接"] --> C["03 管线连接"]
         C --> D["04 工具串下放"] --> E["05 LLP 药剂注入"] --> F["06 化学药剂注入"]
     end
     subgraph EM["应急工况"]
@@ -117,7 +117,7 @@ flowchart LR
 
 ---
 
-## 3D 漫游
+## 3D 漫游与交互
 
 <table>
 <tr>
@@ -296,4 +296,4 @@ SHA-256 = 86e480caf4f2b1776c9ae35a0d2dbacad8212cafa30784134323d10f14cc97ee
 ## 许可
 
 本仓库**未授予任何开源许可，保留全部权利**。仅供阅读与学习参考；
-如需在自有工程中复用，请先联系作者取得许可。
+如需在自有工程中复用，请先联系作者（[@APEX-Start](https://github.com/APEX-Start)）取得许可。
