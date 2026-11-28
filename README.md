@@ -1,68 +1,156 @@
-# 海上装备 3D 漫游系统 · 漫游系统源码
+# 无立管轻型井干预装备 · 海上部署演示
 
-> **本仓库只公开「漫游系统」本身**——即第一人称相机漫游与交互控制的源码实现。
-> **不包含**任何船舶几何模型、贴图、动画、场景数据或第三方付费插件（如 AQUAS）。
->
-> 这是一套基于 **Unity 2020.1.0f1** 的海工装备场景漫游系统的核心脚本，
-> 从工程发布版的编译产物中完整重建而来，并与原始程序集**逐指令验证等价**。
+**Riserless Light Well Intervention (RLWI) — Offshore Deployment Demo & Interactive 3D Roaming**
+
+<p>
+  <img alt="Unity" src="https://img.shields.io/badge/Unity-2020.1.0f1-000000?style=flat-square&logo=unity&logoColor=white">
+  <img alt="C#" src="https://img.shields.io/badge/C%23-7.3-239120?style=flat-square">
+  <img alt="IL verified" src="https://img.shields.io/badge/IL%20verified-22%2F22-brightgreen?style=flat-square">
+  <img alt="Scope" src="https://img.shields.io/badge/scope-roaming%20module-blue?style=flat-square">
+</p>
+
+把一次**无立管轻型井干预装备的海上部署**，做成可以在桌面端"走进去看"的实时 3D 场景：
+重型起吊船就位、装备吊放入水、水下对位井口、工具串穿越压力控制头下放——全程可第一人称自由漫游、可回放工步。
+
+本仓库公开这套演示的**漫游与交互控制模块源码**（7 个 C# 脚本 / 22 个方法，已与发布版程序集逐指令比对），
+以及**《01 装备下放》作业演示视频**。船舶与装备的几何模型、贴图、动画及第三方商业插件不在公开范围内。
+
+<details>
+<summary><b>English abstract</b></summary>
+
+<br>
+
+A real-time 3D demonstration of an offshore deployment sequence for a **Riserless Light Well Intervention (RLWI)** system:
+the heavy-lift vessel arrives on station, the intervention stack is lifted over the stern and lowered into the water,
+then guided onto the subsea wellhead before the tool string is run through the pressure control head.
+
+This repository publishes the **first-person roaming and interaction module** of that demo (7 C# scripts, 22 methods,
+instruction-level verified against the shipped assembly) together with the **deployment video**. Ship/equipment geometry,
+textures, animations and third-party assets (e.g. AQUAS) are not included.
+
+</details>
+
+---
+
+## 演示视频：01 装备下放
+
+<div align="center">
+<video
+  src="https://raw.githubusercontent.com/APEX-Start/3D-Roam-Riserless-Light-Well-Intervention-System/main/media/01-equipment-deployment.mp4"
+  poster="https://raw.githubusercontent.com/APEX-Start/3D-Roam-Riserless-Light-Well-Intervention-System/main/media/01-equipment-deployment-poster.jpg"
+  controls playsinline width="100%">
+</video>
+</div>
+
+<p align="center">
+  <sub>56 s · 1280×720 · 3D 仿真 ｜ 若上方未自动播放，<a href="https://raw.githubusercontent.com/APEX-Start/3D-Roam-Riserless-Light-Well-Intervention-System/main/media/01-equipment-deployment.mp4">点此下载 MP4（12 MB）</a></sub>
+</p>
+
+**镜头顺序**：船舶就位 → 甲板装备 → 船尾吊放入水 → 水下接近井口 → 装备串下放
 
 ---
 
 ## 这是什么
 
-在重型起吊船（heavy lift multiy vessel）的工艺模块场景中做第一人称自由漫游时，
-真正需要单独沉淀下来的是这几件事：
+| 项目 | 说明 |
+|---|---|
+| **演示对象** | 无立管轻型井干预装备（RLWI）在海上的一次完整部署动作 |
+| **呈现方式** | Unity 2020.1 实时 3D 场景：重型起吊船 + 甲板工艺模块 + 水下井口 |
+| **交互方式** | 第一人称自由漫游、受限包围盒、虚拟相机轮切、工步动画正放 / 倒放 / 暂停 |
+| **本仓库内容** | 漫游模块 7 个 C# 脚本、编译产物、演示视频、源码重建与等价性验证文档 |
 
-- 一个**受限包围盒**的第一人称相机控制器（移动 + 视角 + 限位 + 升降）；
-- Cinemachine 虚拟相机的**循环切换**；
-- 工步动画的**正放 / 倒放 / 暂停**控制；
-- 鼠标指针的**锁定与临时释放**；
-- 绞车滚筒（车轮）的**扭矩驱动**与运动模糊联动。
+无立管（riserless）意味着**不起隔水管**：装备从船舷直接下放到水下井口，井控屏障由装备自身建立。
+相比传统重型修井，这套模式轻量化、模块化、部署周期短，但对**动态密封**与**应急封井**的要求更高——
+这也正是 3D 演示要讲清楚的部分：装备怎么下去、怎么对接、工具串怎么带压穿行。
 
-这些就是本仓库的全部内容，共 **7 个脚本、22 个方法**。
-
-## 目录结构
-
-```
-.
-├── src/                       # 漫游系统源码（7 个 C# 脚本）
-│   ├── QuanJingCamera.cs      # ★ 第一人称漫游相机核心
-│   ├── SmoothFollow.cs        # 平滑跟随相机（ESC 退出）
-│   ├── CameraSwitcher.cs      # Cinemachine 虚拟相机循环切换
-│   ├── AnimationPlayControl.cs# 动画 正放/倒放/暂停
-│   ├── cursorlockhide.cs      # 鼠标指针锁定 / 释放
-│   ├── DestroyTimed.cs        # 延时销毁物体
-│   └── ExampleWheelController.cs # 车轮扭矩 + 运动模糊联动
-├── bin/
-│   └── RoamingSystem.dll      # 由上方源码编译的同名程序集（仅含这 7 个类型）
-├── docs/
-│   ├── RECONSTRUCTION.md      # 源码重建与等价性验证的完整过程
-│   └── UNITY_SETUP.md         # 在 Unity 工程中接入这套脚本的步骤
-└── README.md
-```
-
-`bin/RoamingSystem.dll` 不依赖本仓库之外的任何代码即可反编译查看，
-它与原始 Unity 构建中对应的 7 个类型 **IL 逐指令一致**（详见下文「一致性验证」）。
+> **为什么只公开漫游模块**：模型与美术资产不便公开，而"在一个受限空间里自由走动、切换机位、回放工步"
+> 恰好是这类海工演示最通用、也最难写好的部分。它不依赖任何船舶或装备专用代码，可以独立复用。
 
 ---
 
-## 脚本清单
+## 作业流程
 
-| 脚本 | 作用 | 关键字段 |
+一次完整介入作业可拆成 6 个常规工步与 2 个应急工况。本演示按工步组织动画，逐段回放：
+
+```mermaid
+flowchart LR
+    subgraph N["常规作业链"]
+        direction LR
+        A["01 装备下放"] --> B["02 PCH-ULP 连接"] --> C["03 管线连接"]
+        C --> D["04 工具串下放"] --> E["05 LLP 药剂注入"] --> F["06 化学药剂注入"]
+    end
+    subgraph EM["应急工况"]
+        direction LR
+        G["07 紧急解脱"] --> H["08 密封剪切球阀"]
+    end
+    F -. "应急触发" .-> G
+```
+
+| # | 工步 | 动作要点 |
 |---|---|---|
-| `QuanJingCamera` | 第一人称漫游相机核心 | `sleeps`、`HeadObj`、`Min_x/Max_x`、`Min_y/Max_y`、`Min_z/Max_z` |
-| `SmoothFollow` | 位置/朝向阻尼跟随 | `target`、`distance`、`height`、`damping`、`smoothRotation`、`rotationDamping` |
-| `CameraSwitcher` | Cinemachine 虚拟相机轮切 | `virtualCameras` |
-| `AnimationPlayControl` | 动画播放控制 | `ani` |
-| `cursorlockhide` | 指针锁定 | — |
-| `DestroyTimed` | 延时销毁 | `time` |
-| `ExampleWheelController` | 车轮扭矩 | `acceleration`、`motionVectorRenderer` |
+| 01 | 装备下放 | 吊机将装备串吊离甲板、越过船舷，沿导向下放入水 |
+| 02 | PCH-ULP 连接 | 压力控制头与上防喷阀总成完成机械对接与液压锁紧 |
+| 03 | 管线连接 | 连接液压管线 / 脐带缆，建立水面控制与供能通道 |
+| 04 | 工具串下放 | 钢丝 / 电缆工具串穿过 PCH 主通道下入井筒 |
+| 05 | LLP 药剂注入 | 经 LLP 注入通道按设定压力、流量泵送药剂 |
+| 06 | 化学药剂注入 | 化学药剂泵站连续注入，配合井筒压力管理 |
+| 07 | 紧急解脱 | 船舶漂移、设备故障等工况下快速脱开，保住船舶与人员安全 |
+| 08 | 密封剪切球阀 | 剪断井筒内钢丝绳并关闭球阀，实现井筒完全封闭 |
+
+> 以上工步与作业视频素材一一对应；本仓库当前公开第 **01** 段，其余段落整理后陆续补充。
 
 ---
 
-## 操作方式
+## 装备组成
 
-以下按键表**逐条来自编译后程序集的 IL 反汇编**，而非文档推测：
+场景中水面以上是船舶与甲板工艺模块，水面以下是这套井控装备串：
+
+| 总成 | 作用 | 关键点 |
+|---|---|---|
+| **WCP** 井控总成 | 井口压力屏障与应急封井 | 液压驱动，PLC 双机热备冗余 |
+| **ULP** 上防喷阀总成 | 剪断井下作业钢丝绳并封闭井筒 | 可剪断 Φ9 mm 钢丝绳，剪切后 10 MPa 密封 |
+| **PCH** 压力控制头总成 | 工具串带压穿行时的动态密封 | 油脂静压密封 + 机械抱紧密封双重机制 |
+| **主控站** 总成 | 电液控制、数据采集、安全联锁 | 双冗余设计，覆盖常规与应急工况 |
+
+其中 **PCH** 是整套系统的"咽喉"：向工具串与腔体的环形间隙持续注入高压密封脂，
+形成高于井筒压力的油脂屏障，再由液压活塞径向抱紧密封元件——
+既让工具串自由穿行，又把井下高压流体挡在井筒里。这是无立管模式能够成立的前提。
+
+---
+
+## 3D 漫游
+
+<table>
+<tr>
+<td width="50%"><img src="media/still-01-vessel-on-station.jpg" alt="船舶就位"></td>
+<td width="50%"><img src="media/still-02-deck-equipment.jpg" alt="甲板装备"></td>
+</tr>
+<tr>
+<td align="center"><sub><b>船舶就位</b>：重型起吊船进入作业海域</sub></td>
+<td align="center"><sub><b>甲板装备</b>：下水前的装备串与工具</sub></td>
+</tr>
+<tr>
+<td width="50%"><img src="media/still-03-subsea-approach.jpg" alt="水下接近井口"></td>
+<td width="50%"><img src="media/still-04-string-lowering.jpg" alt="装备串下放"></td>
+</tr>
+<tr>
+<td align="center"><sub><b>水下对位</b>：装备串接近水下井口</sub></td>
+<td align="center"><sub><b>全串下放</b>：沿导向绳继续下行</sub></td>
+</tr>
+</table>
+
+在场景里可以做的事：
+
+- **第一人称自由漫游**：在甲板与作业区内行走、升降、转视角，观察装备与船体结构关系；
+- **受限包围盒**：相机被约束在作业空间内，不会穿模飞出船外，也不会掉进海里；
+- **多机位轮切**：Cinemachine 虚拟相机循环切换，一键从总览切到局部特写；
+- **工步动画回放**：任意工步可正放、倒放、暂停，反复看某一次对接或下放动作；
+- **指针锁定**：漫游时锁定鼠标，按 `Alt` 临时释放，松手自动恢复；
+- **绞车联动**：滚筒按扭矩驱动，并与运动模糊联动，下放时能看出速度感。
+
+### 操作方式
+
+以下按键表逐条来自编译后程序集的 IL 反汇编，而非文档推测：
 
 | 按键 | 功能 | 实现位置 |
 |---|---|---|
@@ -72,98 +160,37 @@
 | `E` | 上升（沿世界 Y 轴，速度 = 帧间隔 × `sleeps`） | `QuanJingCamera` |
 | `Q` | 下降（沿世界 Y 轴） | `QuanJingCamera` |
 | `B` | 在 Cinemachine 虚拟相机之间循环切换 | `CameraSwitcher` |
-| `J` / `K` / `L` | 动画 **正放 / 倒放 / 暂停**（Animator 的 `speed` 参数取 `1` / `-1` / `0`） | `AnimationPlayControl` |
-| `↑` / `↓` | 车轮施加反向/正向扭矩（与前后移动同时生效） | `ExampleWheelController` |
+| `J` / `K` / `L` | 动画 **正放 / 倒放 / 暂停**（Animator 的 `speed` 取 `1` / `-1` / `0`） | `AnimationPlayControl` |
+| `↑` / `↓` | 车轮施加反向 / 正向扭矩（与前后移动同时生效） | `ExampleWheelController` |
 | 按住 `左 Alt` | 临时释放鼠标指针（松开后自动恢复锁定） | `cursorlockhide` |
 | `ESC` | 退出程序 | `SmoothFollow` |
 
-> ⚠️ **视角必须按住鼠标中键**才会响应 —— 这是原始实现的行为，不是 bug。
-> 只按左键或右键不会转动视角。
+> **视角必须按住鼠标中键**才会响应——这是原始实现的行为，不是 bug。只按左键或右键不会转动视角。
 
 ---
 
-## 核心实现说明：`QuanJingCamera`
+## 仓库结构
 
-### 移动与限位
-
-每帧先读取 `Horizontal` / `Vertical` 两个输入轴，再乘以 `Time.deltaTime` 与速度系数 `sleeps`：
-
-```csharp
-float axisHorizontal = Input.GetAxis("Horizontal");
-float axisVertical   = Input.GetAxis("Vertical");
-float horizontal = axisHorizontal * Time.deltaTime * sleeps;
-float vertical   = axisVertical   * Time.deltaTime * sleeps;
 ```
-
-移动**只在相机处于水平包围盒内时**才允许发生：
-
-```csharp
-if (transform.position.x <= Max_x && transform.position.x >= Min_x &&
-    transform.position.z <= Max_z && transform.position.z >= Min_z)
-{
-    Vector3 forward = transform.GetChild(0).forward;   // 前进方向取自 0 号子物体
-    transform.Translate(forward * vertical, Space.World);
-
-    Vector3 right = transform.right;
-    transform.Translate(right * horizontal, Space.World);
-}
+.
+├── media/                          # 演示视频与关键帧
+│   ├── 01-equipment-deployment.mp4 # 《01 装备下放》56 s
+│   └── still-*.jpg                 # 关键帧（README 图集）
+├── src/                            # 漫游系统源码（7 个 C# 脚本）
+│   ├── QuanJingCamera.cs           # 第一人称漫游相机核心
+│   ├── SmoothFollow.cs             # 平滑跟随相机（ESC 退出）
+│   ├── CameraSwitcher.cs           # Cinemachine 虚拟相机循环切换
+│   ├── AnimationPlayControl.cs     # 动画 正放 / 倒放 / 暂停
+│   ├── cursorlockhide.cs           # 鼠标指针锁定 / 释放
+│   ├── DestroyTimed.cs             # 延时销毁物体
+│   └── ExampleWheelController.cs   # 车轮扭矩 + 运动模糊联动
+├── bin/
+│   └── RoamingSystem.dll           # 由上方源码编译的同名程序集（仅含这 7 个类型）
+├── docs/
+│   ├── RECONSTRUCTION.md           # 源码重建与等价性验证的完整过程
+│   └── UNITY_SETUP.md              # 在 Unity 工程中接入这套脚本的步骤
+└── README.md
 ```
-
-位移以**世界空间**施加，而方向向量取自 `transform.GetChild(0).forward`——
-也就是说相机永远沿其子相机的朝向前进，即使相机本体自身被旋转过。
-
-移动之后依次对 X、Z、Y 三个轴做**硬钳制**（直接写回 `transform.position`）：
-
-| 轴 | 钳制区间 | 越界处理 |
-|---|---|---|
-| X | `Min_x` ~ `Max_x` | 置为边界值 |
-| Z | `Min_z` ~ `Max_z` | 置为边界值 |
-| Y | `Min_y` ~ `Max_y` | 触顶/触底时锁死在边界值 |
-
-### 升降
-
-`E` 上升、`Q` 下降，两者的位移量都是 `帧间隔 × sleeps`：
-
-```csharp
-// E（使用带 Space.World 的四参数重载）
-transform.Translate(0f, Time.deltaTime * sleeps, 0f, Space.World);
-
-// Q（使用三参数重载，默认即世界空间）
-transform.Translate(0f, Time.deltaTime * -sleeps, 0f);
-```
-
-两处调用重载不同是原始实现的原样保留——反编译时发现并如实还原，行为上二者等价。
-
-### 视角
-
-```csharp
-if (Input.GetMouseButton(1))            // 必须按住中键
-{
-    float mouseX = Input.GetAxis("Mouse X") * sleeps / 10f;
-    float mouseY = Input.GetAxis("Mouse Y") * sleeps / 10f;
-
-    Quaternion yaw   = transform.localRotation * Quaternion.Euler(0f, mouseX, 0f);
-    Quaternion pitch = HeadObj.transform.localRotation * Quaternion.Euler(-mouseY, 0f, 0f);
-
-    transform.localRotation = Quaternion.Lerp(transform.localRotation, yaw, 1f);
-    HeadObj.transform.localRotation = Quaternion.Lerp(HeadObj.transform.localRotation, pitch, 1f);
-}
-```
-
-两点值得注意：
-
-1. **偏航与俯仰分开作用**——偏航（yaw）改相机本体的 `localRotation`，
-   俯仰（pitch）改 `HeadObj` 子节点的 `localRotation`。这是「身体转向 + 头部俯仰」的常见做法。
-2. `Quaternion.Lerp(a, b, 1f)` 的插值系数是 1，等价于直接赋值 `b`。
-   这里保留 `Lerp` 写法是为了与原始实现完全一致；如果想改成带阻尼的平滑转动，
-   把 `1f` 换成一个随 `Time.deltaTime` 变化的小系数即可。
-
-### 速度系数 `sleeps`
-
-`sleeps` 同时控制**平移速度**与**转动速度**，是整套漫游手感唯一的调节旋钮：
-
-- 平移：位移量 = 输入轴 × `deltaTime` × `sleeps`
-- 转动：角度量 = 鼠标轴 × `sleeps` / 10
 
 ---
 
@@ -183,9 +210,61 @@ if (Input.GetMouseButton(1))            // 必须按住中键
 
 ---
 
+## 实现要点
+
+### 受限包围盒：先判位置，再做位移
+
+移动只在相机处于水平包围盒内时发生；位移以**世界空间**施加，方向取自第 0 号子物体：
+
+```csharp
+if (transform.position.x <= Max_x && transform.position.x >= Min_x &&
+    transform.position.z <= Max_z && transform.position.z >= Min_z)
+{
+    Vector3 forward = transform.GetChild(0).forward;
+    transform.Translate(forward * vertical, Space.World);
+    transform.Translate(transform.right * horizontal, Space.World);
+}
+```
+
+移动后依次对 X、Z、Y 做**硬钳制**（直接写回 `transform.position`），越界即置为边界值。
+这样即使一帧内位移很大，也不会穿出作业区。
+
+### 视角：偏航与俯仰分离
+
+```csharp
+Quaternion yaw   = transform.localRotation * Quaternion.Euler(0f, mouseX, 0f);
+Quaternion pitch = HeadObj.transform.localRotation * Quaternion.Euler(-mouseY, 0f, 0f);
+```
+
+偏航改相机本体，俯仰改 `HeadObj` 子节点——即"身体转向 + 头部俯仰"。
+`Quaternion.Lerp(a, b, 1f)` 的系数为 1，等价于直接赋值；保留该写法是为了与原始实现完全一致，
+想加阻尼把 `1f` 换成随 `Time.deltaTime` 变化的小系数即可。
+
+### `sleeps`：唯一的手感旋钮
+
+| 量 | 公式 |
+|---|---|
+| 平移速度 | 输入轴 × `Time.deltaTime` × `sleeps` |
+| 转动速度 | 鼠标轴 × `sleeps` / 10 |
+
+调大走得快、转得快，调小手感更稳。升降（`E` / `Q`）同样用 `sleeps`，与平移保持一致。
+
+### 工步动画：一个 `speed` 管三种状态
+
+```csharp
+ani.speed = 1f;   // J 正放
+ani.speed = -1f;  // K 倒放
+ani.speed = 0f;   // L 暂停
+```
+
+倒放不是"从头再播一遍"，而是把 Animator 的 `speed` 取负，因此可以在任意帧停住再往回走，
+适合反复观察对接、入水这类关键动作。
+
+---
+
 ## 一致性验证
 
-本仓库的源码不是「照着文档猜出来的」，而是从工程发布版的 `Assembly-CSharp.dll`
+本仓库的源码不是"照着文档猜出来的"，而是从工程发布版的 `Assembly-CSharp.dll`
 经 **IL 反汇编 → 人工重建 → 重新编译 → 逐指令比对** 得到。
 
 | 验证项 | 结果 |
@@ -195,15 +274,13 @@ if (Input.GetMouseButton(1))            // 必须按住中键
 | 语义签名（API 调用 / 字段访问 / 字面常量）一致 | **22 / 22** |
 | 字段集合与常量默认值一致 | 7 / 7 类型 |
 
-关键前提是**用同一套编译器**：重建产物使用 **Roslyn 3.4.0**（即 Unity 2020.1 自带的
-C# 编译器版本）配合 `/optimize+` 编译，参照程序集为同版本的 Unity 2020.1 引擎程序集。
+关键前提是**用同一套编译器**：重建产物使用 **Roslyn 3.4.0**（Unity 2020.1 自带版本）
+配合 `/optimize+` 编译，参照程序集为同版本 Unity 2020.1 引擎程序集。
 换用其他编译器会产生代码生成差异，但语义保持一致。
 
 完整的验证方法、反汇编工具与中间结论见 [`docs/RECONSTRUCTION.md`](docs/RECONSTRUCTION.md)。
 
 ### 原始程序集指纹
-
-如需自行复核，可对工程发布版中的程序集计算哈希并对照：
 
 ```
 success02_Data/Managed/Assembly-CSharp.dll
