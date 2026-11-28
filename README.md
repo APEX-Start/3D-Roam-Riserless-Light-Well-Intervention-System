@@ -1,3 +1,7 @@
+<p align="right">
+  <b>简体中文</b> ｜ <a href="README.en.md">English</a>
+</p>
+
 # 无立管轻型井干预装备 · 海上部署演示
 
 **Riserless Light Well Intervention (RLWI) — Offshore Deployment Demo & Interactive 3D Roaming**
@@ -14,21 +18,6 @@
 
 本仓库公开这套演示的**漫游与交互控制模块源码**（7 个 C# 脚本 / 22 个方法，已与发布版程序集逐指令比对），
 以及作业演示视频《01 装备下放》。船舶与装备的几何模型、贴图、动画及第三方商业插件不在公开范围内。
-
-<details>
-<summary><b>English abstract</b></summary>
-
-<br>
-
-A real-time 3D demonstration of an offshore deployment sequence for a **Riserless Light Well Intervention (RLWI)** system:
-the heavy-lift vessel arrives on station, the intervention stack is lifted over the stern and lowered into the water,
-then guided onto the subsea wellhead before the tool string is run through the pressure control head.
-
-This repository publishes the **first-person roaming and interaction module** of that demo (7 C# scripts, 22 methods,
-instruction-level verified against the shipped assembly) together with the **deployment video**. Ship/equipment geometry,
-textures, animations and third-party assets (e.g. AQUAS) are not included.
-
-</details>
 
 ---
 
@@ -189,7 +178,8 @@ flowchart LR
 ├── docs/
 │   ├── RECONSTRUCTION.md           # 源码重建与等价性验证的完整过程
 │   └── UNITY_SETUP.md              # 在 Unity 工程中接入这套脚本的步骤
-└── README.md
+├── README.md                       # 简体中文（默认）
+└── README.en.md                    # English
 ```
 
 ---
